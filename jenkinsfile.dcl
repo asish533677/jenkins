@@ -25,7 +25,7 @@ pipeline {
                     sh """
                         echo "Building"
                         echo ${COURSE}
-                        sleep10
+                        sleep 10
                     """
                 }
             }
