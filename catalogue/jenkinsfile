@@ -1,0 +1,52 @@
+pipeline {
+    agent {
+        node {
+            label 'Roboshop'
+        }
+    }
+    environment {
+        appVersion = ""
+    }
+    options {
+        timeout(time: 5, unit: 'MINUTES')
+    }
+    stages {
+        stage('Read version') {
+            steps {
+                def PackageJson = readJSON file: 'package.json' # to read the file we need to add  pipeline utility steps plugin
+
+                appVersion = PackageJson.version
+                echo "Building version ${appVersion}"
+            }
+
+        }
+        stage('Install Dependencies') {
+            steps {
+                script {
+                    sh """
+                        npm install
+                    """
+                }
+            }
+        }
+        stage('Build Image') {
+            steps {
+                script {
+                    sh """
+                      docker build -t catalogue:${appVersion}
+                    """
+                }
+            }
+        }
+    }
+    
+    post {
+        success {
+            echo 'Successfully build'
+        }
+        failure {
+            echo 'Pipeline failed'
+        }
+    }
+
+}
