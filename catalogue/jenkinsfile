@@ -13,7 +13,7 @@ pipeline {
     stages {
         stage('Read version') {
             steps {
-                def PackageJson = readJSON file: 'package.json' # to read the file we need to add  pipeline utility steps plugin
+                def PackageJson = readJSON file: 'package.json' 
 
                 appVersion = PackageJson.version
                 echo "Building version ${appVersion}"
