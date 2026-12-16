@@ -13,10 +13,12 @@ pipeline {
     stages {
         stage('Read version') {
             steps {
-                def PackageJson = readJSON file: 'package.json' 
+                script {
+                    def PackageJson = readJSON file: 'package.json' 
 
-                appVersion = PackageJson.version
-                echo "Building version ${appVersion}"
+                    appVersion = PackageJson.version
+                    echo "Building version ${appVersion}"
+                }
             }
 
         }
