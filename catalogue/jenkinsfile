@@ -14,10 +14,12 @@ pipeline {
         stage('Read version') {
             steps {
                 script {
-                    def PackageJson = readJSON file: 'package.json' 
+                    dir('catalogue') {
+                        def PackageJson = readJSON file: 'package.json' 
 
-                    appVersion = PackageJson.version
-                    echo "Building version ${appVersion}"
+                        appVersion = PackageJson.version
+                        echo "Building version ${appVersion}"    
+                    }   
                 }
             }
 
@@ -25,18 +27,18 @@ pipeline {
         stage('Install Dependencies') {
             steps {
                 script {
-                    sh """
-                        npm install
-                    """
+                    dir('catalogue') {
+                        sh 'npm install'
+                    }
                 }
             }
         }
         stage('Build Image') {
             steps {
                 script {
-                    sh """
-                      docker build -t catalogue:${appVersion}
-                    """
+                   dir('catalogue') {
+                       sh 'docker build -t catalogue:${appVersion} .'
+                   }
                 }
             }
         }
