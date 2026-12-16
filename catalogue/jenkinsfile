@@ -35,6 +35,16 @@ pipeline {
                 }
             }
         }
+        stage('SonarQube Analysis'){
+            steps {
+                script {
+                    def scannerHome = tool name: 'sonar-8'
+                     withSonarQubeEnv('sonar-server') { // analysing and uploading to server
+                        sh "${scannerHome}/bin/sonar-scanner"
+                    }
+                }
+            }
+        }
         stage('Build Image and push to ECR') {
             steps {
                 script {
