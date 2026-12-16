@@ -39,8 +39,11 @@ pipeline {
             steps {
                 script {
                     def scannerHome = tool name: 'sonar-8'
-                     withSonarQubeEnv('sonar-server') { // analysing and uploading to server
-                        sh "${scannerHome}/bin/sonar-scanner"
+
+                    dir('catalogue') {
+                        withSonarQubeEnv('sonar-server') { // analysing and uploading to server
+                            sh "${scannerHome}/bin/sonar-scanner"
+                        }
                     }
                 }
             }
