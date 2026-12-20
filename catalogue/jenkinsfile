@@ -35,15 +35,15 @@ pipeline {
                 }
             }
         }
-        // stage('Unit Test') {
-        //     steps {
-        //         script {
-        //             sh """
-        //                'npm test'
-        //             """
-        //         }
-        //     }
-        // }
+        stage('Unit Test') {
+            steps {
+                script {
+                    sh """
+                       'npm test'
+                    """
+                }
+            }
+        }
         stage('SonarQube Analysis'){
             steps {
                 script {
@@ -57,6 +57,7 @@ pipeline {
                 }
             }
         }
+
         stage('Build Image and push to ECR') {
             steps {
                 script {
