@@ -57,6 +57,14 @@ pipeline {
                 }
             }
         }
+        stage('QualityGate Analysis') {
+            steps {
+                script {
+                   timeout(time: 1, unit: 'HOURS') {
+                   waitForQualityGate abortPipeline: true
+                }
+            }
+        }
 
         stage('Build Image and push to ECR') {
             steps {
