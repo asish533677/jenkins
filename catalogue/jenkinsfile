@@ -38,9 +38,9 @@ pipeline {
         stage('Unit Test') {
             steps {
                 script {
-                    sh """
-                        npm test
-                    """
+                    dir('catalogue') {
+                        sh 'npm test'
+                    }
                 }
             }
         }
