@@ -13,6 +13,8 @@ FROM node:24-alpine3.23
 
 WORKDIR /app
 
+RUN apk upgrade --no-cache
+
 EXPOSE 8080
 
 COPY --from=builder --chown=node:node /app /app
