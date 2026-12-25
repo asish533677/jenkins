@@ -13,7 +13,7 @@ pipeline{
                 echo "Testing"
             }
         }
-        steps('Deploy'){
+        stage('Deploy'){
             steps{
                 echo "Deployed"
             }
