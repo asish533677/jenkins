@@ -73,7 +73,7 @@ pipeline {
 
         stage('Dependabot Alerts Check') {
             steps {
-                withCredentials([string(credentialsId: 'github-token', variable: 'GITHUB_TOKEN')]) {
+                withCredentials([string(credentialsId: 'GitHub-token', variable: 'GITHUB_TOKEN')]) {
                     script {
                         def owner = 'asish533677'
                         def repo  = 'jenkins'
@@ -189,7 +189,7 @@ pipeline {
         stage('push to ECR') {
             steps {
                 script {
-                    withAWS(credentials: 'was-auth', region: "${region}") {
+                    withAWS(credentials: 'aws-auth', region: "${region}") {
                         sh """
                             aws ecr get-login-password --region ${region} | docker login --username AWS --password-stdin ${ACC_ID}.dkr.ecr.${region}.amazonaws.com
 
