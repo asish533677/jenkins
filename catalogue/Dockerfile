@@ -1,18 +1,25 @@
-FROM node:20.20.2-alpine3.23 AS builder
+FROM node:24-alpine3.23 AS builder
+
 WORKDIR /app
-COPY package.json .
+
+COPY package*.json ./
+
+RUN npm ci --omit=dev
+
 COPY *.js .
-RUN npm install
 
 
-FROM node:20.20.2-alpine3.23
+FROM node:24-alpine3.23
+
 WORKDIR /app
+
 EXPOSE 8080
-COPY --from=builder /app /app 
+
+COPY --from=builder --chown=node:node /app /app
+
 ENV MONGO="true" \
     MONGO_URL="mongodb://mongodb:27017/catalogue"
-RUN addgroup -S roboshop && adduser -S roboshop -G roboshop
-RUN chown -R roboshop:roboshop /app
-USER roboshop
-CMD ["server.js"]
-ENTRYPOINT ["node"]
+
+USER node
+
+CMD ["node", "server.js"]
