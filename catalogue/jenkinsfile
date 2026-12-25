@@ -53,7 +53,7 @@ pipeline {
                 script {
                     def scannerHome = tool name: 'sonar-8'
                     dir('catalogue') {
-                        withSonarQubeEnv('sonar-server') {
+                        withSonarQubeEnv('sonarQube') {
                             sh "${scannerHome}/bin/sonar-scanner"
                         }
                     }
