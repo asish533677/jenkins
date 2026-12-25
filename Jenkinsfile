@@ -1,4 +1,7 @@
 pipeline{
+    agent {
+        label 'Roboshop'
+    }
     stages{
         stage('build'){
             steps{
